@@ -121,19 +121,26 @@
     animId = requestAnimationFrame(step);
   }
 
+  const BASE = 108618;
+  const SINCE = '২৩ ফেব্রুয়ারি ২০২৬';
+  const CNT_URL = 'https://abacus.jasoncameron.dev/get/akash-pakhi-counter/messages';
+
   async function refresh() {
     try {
-      const r = await fetch('count.json?t=' + Date.now(), { cache: 'no-store' });
-      const d = await r.json();
-      target = d.total;
-      animateCount();
-      let meta = '';
-      if (d.since) meta += 'আমাদের প্রথম মেসেজ: ' + d.since + ' 💞<br>';
-      if (d.updated_at) {
-        const dt = new Date(d.updated_at);
-        meta += 'শেষ আপডেট: ' + bn(dt.toLocaleString('bn-BD', { timeZone: 'Asia/Dhaka' }));
+      let total = null;
+      try {
+        const r = await fetch(CNT_URL, { cache: 'no-store' });
+        const d = await r.json();
+        if (typeof d.value === 'number') total = BASE + d.value;
+      } catch (e) { /* fall back to count.json */ }
+      if (total === null) {
+        const r = await fetch('count.json?t=' + Date.now(), { cache: 'no-store' });
+        const d = await r.json();
+        total = d.total;
       }
-      document.getElementById('meta').innerHTML = meta;
+      target = total;
+      animateCount();
+      document.getElementById('meta').innerHTML = 'আমাদের প্রথম মেসেজ: ' + SINCE + ' 💞';
     } catch (e) {
       document.getElementById('meta').textContent = 'তথ্য লোড করা যাচ্ছে না, আবার চেষ্টা করা হবে…';
     }
