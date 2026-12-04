@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>আকাশ ❤️ মিম — আমাদের মেসেজ</title>
+<title>আকাশ ❤️ মিম — আমাদের ভালোবাসার গল্প</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@400;600;800&family=Poppins:wght@600;800&display=swap" rel="stylesheet">
 <style>
@@ -11,57 +11,101 @@
   body {
     font-family:'Noto Sans Bengali', sans-serif;
     min-height:100vh;
-    background: linear-gradient(160deg, #1e3a8a 0%, #6d28d9 55%, #db2777 130%);
+    background: linear-gradient(165deg, #2b0616 0%, #6d1030 45%, #b3123f 80%, #e84393 125%);
     color:#fff;
     display:flex; align-items:center; justify-content:center;
     padding:20px;
+    overflow:hidden;
+    position:relative;
+  }
+  .heart-fall {
+    position:absolute; top:-40px;
+    color: rgba(255,182,213,.55);
+    animation: fall linear infinite;
+    user-select:none; pointer-events:none;
+    text-shadow: 0 0 12px rgba(255,105,180,.5);
+  }
+  @keyframes fall {
+    0%   { transform: translateY(0) rotate(0deg) translateX(0); opacity:0; }
+    8%   { opacity:1; }
+    50%  { transform: translateY(55vh) rotate(160deg) translateX(24px); }
+    100% { transform: translateY(110vh) rotate(320deg) translateX(-16px); opacity:.15; }
   }
   .card {
+    position:relative; z-index:2;
     width:100%; max-width:560px;
-    background: rgba(255,255,255,0.10);
-    border:1px solid rgba(255,255,255,0.25);
-    border-radius:28px;
-    padding:40px 28px 30px;
+    background: rgba(255,240,246,.10);
+    border:1.5px solid rgba(255,182,213,.45);
+    border-radius:30px;
+    padding:42px 28px 30px;
     text-align:center;
-    backdrop-filter: blur(8px);
-    box-shadow: 0 24px 60px rgba(0,0,0,0.35);
+    backdrop-filter: blur(10px);
+    box-shadow: 0 24px 70px rgba(0,0,0,.45), 0 0 45px rgba(255,77,141,.25) inset;
   }
-  .names { font-size: clamp(26px, 6vw, 38px); font-weight:800; line-height:1.3; }
-  .heart { display:inline-block; animation: beat 1.2s ease-in-out infinite; }
-  @keyframes beat { 0%,100%{transform:scale(1)} 25%{transform:scale(1.25)} 40%{transform:scale(1.05)} }
-  .label { margin-top:26px; font-size: clamp(16px, 4vw, 20px); opacity:.9; }
+  .big-heart {
+    font-size:54px; line-height:1;
+    display:inline-block;
+    filter: drop-shadow(0 6px 18px rgba(255,45,120,.65));
+    animation: beat 1.1s ease-in-out infinite;
+  }
+  @keyframes beat { 0%,100%{transform:scale(1)} 22%{transform:scale(1.22)} 38%{transform:scale(1.04)} 55%{transform:scale(1.16)} }
+  .names { margin-top:10px; font-size: clamp(28px, 6.5vw, 40px); font-weight:800; line-height:1.3; text-shadow: 0 3px 14px rgba(0,0,0,.35); }
+  .tagline { margin-top:6px; font-size: clamp(14px, 3.6vw, 16.5px); color:#ffd7e8; }
+  .divider { margin:22px auto 0; width:120px; height:2px; border-radius:2px;
+    background: linear-gradient(90deg, transparent, #ffb6d5, transparent); }
+  .label { margin-top:20px; font-size: clamp(16px, 4vw, 20px); color:#ffe3ef; }
   .count {
     font-family:'Poppins','Noto Sans Bengali',sans-serif;
     font-weight:800;
-    font-size: clamp(52px, 14vw, 92px);
+    font-size: clamp(54px, 14vw, 94px);
     line-height:1.15;
-    margin-top:6px;
-    text-shadow: 0 6px 24px rgba(0,0,0,0.35);
+    margin-top:4px;
+    color:#fff;
+    text-shadow: 0 0 26px rgba(255,77,141,.75), 0 6px 24px rgba(0,0,0,.4);
   }
-  .sub { margin-top:8px; font-size:15px; opacity:.85; }
-  .meta { margin-top:28px; font-size:13.5px; opacity:.75; line-height:1.7; }
+  .sub { margin-top:8px; font-size:15px; color:#ffd7e8; }
   .live {
     display:inline-block; margin-top:18px;
-    background: rgba(34,197,94,.9); color:#fff;
+    background: rgba(255,77,141,.85); color:#fff;
     font-size:13px; font-weight:600;
     padding:5px 14px; border-radius:999px;
+    box-shadow: 0 4px 16px rgba(255,45,120,.45);
   }
   .live .dot { display:inline-block; width:8px; height:8px; background:#fff; border-radius:50%; margin-right:6px; animation: blink 1.4s infinite; vertical-align: middle;}
   @keyframes blink { 0%,100%{opacity:1} 50%{opacity:.25} }
-  footer { margin-top:26px; font-size:13px; opacity:.7; }
+  .meta { margin-top:24px; font-size:13.5px; color: rgba(255,227,239,.85); line-height:1.7; }
+  footer { margin-top:24px; font-size:13px; color: rgba(255,255,255,.65); }
 </style>
 </head>
 <body>
   <div class="card">
-    <div class="names">আকাশ <span class="heart">❤️</span> মিম</div>
+    <div class="big-heart">❤️</div>
+    <div class="names">আকাশ ❤️ মিম</div>
+    <div class="tagline">তুমি আর আমি, আর আমাদের হাজারো না-বলা কথা 🌸</div>
+    <div class="divider"></div>
     <div class="label">Messenger-এ আমাদের মোট মেসেজ</div>
     <div class="count" id="count">…</div>
-    <div class="sub">প্রতিটা মেসেজেই একটা করে গল্প 💬</div>
+    <div class="sub">প্রতিটা মেসেজেই লুকিয়ে একটা করে ভালোবাসা 💌</div>
     <div><span class="live"><span class="dot"></span>অটো আপডেট হয়</span></div>
     <div class="meta" id="meta">তথ্য লোড হচ্ছে…</div>
-    <footer>ওয়েবসাইটটি তৈরি করেছেন মোঃ আরিফুল ইসলাম আকাশ</footer>
+    <footer>ভালোবাসা দিয়ে তৈরি করেছেন মোঃ আরিফুল ইসলাম আকাশ</footer>
   </div>
 <script>
+  // floating hearts
+  (function () {
+    const hearts = ['❤', '💗', '💕', '🩷', '💖'];
+    for (let i = 0; i < 16; i++) {
+      const s = document.createElement('span');
+      s.className = 'heart-fall';
+      s.textContent = hearts[i % hearts.length];
+      s.style.left = (Math.random() * 100) + 'vw';
+      s.style.fontSize = (13 + Math.random() * 20) + 'px';
+      s.style.animationDuration = (9 + Math.random() * 10) + 's';
+      s.style.animationDelay = (-Math.random() * 14) + 's';
+      document.body.appendChild(s);
+    }
+  })();
+
   const bn = n => String(n).replace(/\d/g, d => '০১২৩৪৫৬৭৮৯'[d]);
   let shown = 0, target = 0, animId = null;
 
@@ -84,7 +128,7 @@
       target = d.total;
       animateCount();
       let meta = '';
-      if (d.since) meta += 'আমাদের প্রথম মেসেজ: ' + d.since + '<br>';
+      if (d.since) meta += 'আমাদের প্রথম মেসেজ: ' + d.since + ' 💞<br>';
       if (d.updated_at) {
         const dt = new Date(d.updated_at);
         meta += 'শেষ আপডেট: ' + bn(dt.toLocaleString('bn-BD', { timeZone: 'Asia/Dhaka' }));
