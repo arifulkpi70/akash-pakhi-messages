@@ -73,6 +73,7 @@
   }
   .live .dot { display:inline-block; width:8px; height:8px; background:#fff; border-radius:50%; margin-right:6px; animation: blink 1.4s infinite; vertical-align: middle;}
   @keyframes blink { 0%,100%{opacity:1} 50%{opacity:.25} }
+  .updated { margin-top:8px; font-size:12.5px; color: rgba(255,255,255,.45); }
   .meta { margin-top:24px; font-size:13.5px; color: rgba(255,227,239,.85); line-height:1.7; }
   footer { margin-top:24px; font-size:13px; color: rgba(255,255,255,.65); }
 </style>
@@ -87,6 +88,7 @@
     <div class="count" id="count">…</div>
     <div class="sub">প্রতিটা মেসেজেই লুকিয়ে একটা করে ভালোবাসা 💌</div>
     <div><span class="live"><span class="dot"></span>অটো আপডেট হয়</span></div>
+    <div class="updated" id="updated"></div>
     <div class="meta" id="meta">তথ্য লোড হচ্ছে…</div>
     <footer>ভালোবাসা দিয়ে তৈরি করেছেন মোঃ আরিফুল ইসলাম আকাশ</footer>
   </div>
@@ -140,6 +142,13 @@
       }
       target = total;
       animateCount();
+      const now = new Date();
+      const parts = new Intl.DateTimeFormat('en-GB', { timeZone: 'Asia/Dhaka', hour: 'numeric', minute: '2-digit', hour12: true }).formatToParts(now);
+      const get = t => (parts.find(p => p.type === t) || {}).value || '';
+      let h = parseInt(get('hour'), 10);
+      const dayPart = h >= 5 && h < 12 ? 'সকাল' : h >= 12 && h < 16 ? 'দুপুর' : h >= 16 && h < 18 ? 'বিকেল' : h >= 18 && h < 20 ? 'সন্ধ্যা' : 'রাত';
+      const timeStr = dayPart + ' ' + bn(get('hour')) + ':' + bn(get('minute').padStart(2, '0'));
+      document.getElementById('updated').textContent = 'সর্বশেষ আপডেট: ' + timeStr;
       document.getElementById('meta').innerHTML = 'আমাদের প্রথম মেসেজ: ' + SINCE + ' 💞';
     } catch (e) {
       document.getElementById('meta').textContent = 'তথ্য লোড করা যাচ্ছে না, আবার চেষ্টা করা হবে…';
