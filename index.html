@@ -142,13 +142,18 @@
       }
       target = total;
       animateCount();
-      const now = new Date();
-      const parts = new Intl.DateTimeFormat('en-GB', { timeZone: 'Asia/Dhaka', hour: 'numeric', minute: '2-digit', hour12: true }).formatToParts(now);
+      let lastChange = Date.now();
+      try {
+        const st = JSON.parse(localStorage.getItem('mc_state') || '{}');
+        if (st.total === total && st.lastChange) lastChange = st.lastChange;
+        localStorage.setItem('mc_state', JSON.stringify({ total: total, lastChange: lastChange }));
+      } catch (e) { /* storage unavailable */ }
+      const parts = new Intl.DateTimeFormat('en-GB', { timeZone: 'Asia/Dhaka', hour: 'numeric', minute: '2-digit', hour12: true }).formatToParts(new Date(lastChange));
       const get = t => (parts.find(p => p.type === t) || {}).value || '';
       let h = parseInt(get('hour'), 10);
       const dayPart = h >= 5 && h < 12 ? 'সকাল' : h >= 12 && h < 16 ? 'দুপুর' : h >= 16 && h < 18 ? 'বিকেল' : h >= 18 && h < 20 ? 'সন্ধ্যা' : 'রাত';
       const timeStr = dayPart + ' ' + bn(get('hour')) + ':' + bn(get('minute').padStart(2, '0'));
-      document.getElementById('updated').textContent = 'সর্বশেষ আপডেট: ' + timeStr;
+      document.getElementById('updated').textContent = 'মেসেজ শেষ আপডেট হয়েছে: ' + timeStr;
       document.getElementById('meta').innerHTML = 'আমাদের প্রথম মেসেজ: ' + SINCE + ' 💞';
     } catch (e) {
       document.getElementById('meta').textContent = 'তথ্য লোড করা যাচ্ছে না, আবার চেষ্টা করা হবে…';
