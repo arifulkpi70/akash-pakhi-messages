@@ -148,11 +148,12 @@
         if (st.total === total && st.lastChange) lastChange = st.lastChange;
         localStorage.setItem('mc_state', JSON.stringify({ total: total, lastChange: lastChange }));
       } catch (e) { /* storage unavailable */ }
-      const parts = new Intl.DateTimeFormat('en-GB', { timeZone: 'Asia/Dhaka', hour: 'numeric', minute: '2-digit', hour12: true }).formatToParts(new Date(lastChange));
+      const parts = new Intl.DateTimeFormat('en-GB', { timeZone: 'Asia/Dhaka', hour: 'numeric', minute: '2-digit', hourCycle: 'h23' }).formatToParts(new Date(lastChange));
       const get = t => (parts.find(p => p.type === t) || {}).value || '';
-      let h = parseInt(get('hour'), 10);
-      const dayPart = h >= 5 && h < 12 ? 'সকাল' : h >= 12 && h < 16 ? 'দুপুর' : h >= 16 && h < 18 ? 'বিকেল' : h >= 18 && h < 20 ? 'সন্ধ্যা' : 'রাত';
-      const timeStr = dayPart + ' ' + bn(get('hour')) + ':' + bn(get('minute').padStart(2, '0'));
+      const h24 = parseInt(get('hour'), 10) % 24;
+      const dayPart = h24 >= 5 && h24 < 12 ? 'সকাল' : h24 >= 12 && h24 < 16 ? 'দুপুর' : h24 >= 16 && h24 < 18 ? 'বিকেল' : h24 >= 18 && h24 < 20 ? 'সন্ধ্যা' : 'রাত';
+      const h12 = h24 % 12 === 0 ? 12 : h24 % 12;
+      const timeStr = dayPart + ' ' + bn(h12) + ':' + bn(get('minute').padStart(2, '0'));
       document.getElementById('updated').textContent = 'মেসেজ শেষ আপডেট হয়েছে: ' + timeStr;
       document.getElementById('meta').innerHTML = 'আমাদের প্রথম মেসেজ: ' + SINCE + ' 💞';
     } catch (e) {
